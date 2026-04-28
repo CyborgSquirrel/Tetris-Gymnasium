@@ -333,7 +333,7 @@ class Tetris(gym.Env):
         v_padding = np.ones((board_obs.shape[0] - 2 * max_size, max_len))
         cnn_extra = np.vstack((queue_obs, v_padding, holder_obs))
 
-        stack = np.hstack((board_obs, cnn_extra)).astype(np.integer)
+        stack = np.hstack((board_obs, cnn_extra)).astype(np.uint8)
 
         # Convert to RGB
         rgb = np.zeros((stack.shape[0], stack.shape[1], 3))
