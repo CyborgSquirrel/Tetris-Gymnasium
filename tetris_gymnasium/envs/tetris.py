@@ -111,13 +111,10 @@ class Tetris(gym.Env):
         self.width: int = width
 
         # Base Pixels
-        if base_pixels is None:
-            self.base_pixels = copy.deepcopy(self.BASE_PIXELS)
+        self.base_pixels = base_pixels or copy.deepcopy(self.BASE_PIXELS)
 
         # Tetrominoes
-        if tetrominoes is None:
-            tetrominoes = copy.deepcopy(self.TETROMINOES)
-        self.tetrominoes = tetrominoes
+        self.tetrominoes = tetrominoes or copy.deepcopy(self.TETROMINOES)
         self.tetrominoes: List[Tetromino] = self.offset_tetromino_id(
             self.tetrominoes, len(self.base_pixels)
         )
@@ -136,12 +133,9 @@ class Tetris(gym.Env):
 
         # Game engine
         # Reason for this kind of initialization: https://stackoverflow.com/q/41686829
-        if randomizer is None:
-            self.randomizer = BagRandomizer(len(self.tetrominoes))
-        if queue is None:
-            self.queue = TetrominoQueue(self.randomizer)
-        if holder is None:
-            self.holder = TetrominoHolder()
+        self.randomizer = randomizer or BagRandomizer(len(self.tetrominoes))
+        self.queue = queue or TetrominoQueue(self.randomizer)
+        self.holder = holder or TetrominoHolder()
         self.has_swapped = False
         self.gravity_enabled = gravity
 
